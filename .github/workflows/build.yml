@@ -11,11 +11,15 @@ permissions:
 jobs:
   build:
     name: Build ${{ matrix.target }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        target: [Android64, Win64]
+        include:
+          - target: Android64
+            os: ubuntu-latest
+          - target: Win64
+            os: windows-latest
 
     steps:
       - name: Checkout
