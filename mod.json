@@ -1,5 +1,43 @@
 {
-  "id": "auto-decorator",
-  "name": "Auto Decorator",
-  "version": "1.0.0"
+    "geode": "5.0.0",
+    "gd": {
+        "win": "2.2081",
+        "android": "2.2081",
+        "mac": "2.2081",
+        "ios": "2.2081"
+    },
+    "id": "custom.auto-decorator",
+    "name": "Auto Decorator",
+    "version": "v1.0.0",
+    "developers": [
+        "GDCreator"
+    ],
+    "description": "Automatically decorates a selected area in the Level Editor using customizable visual themes.",
+    "tags": ["editor", "enhancement", "utility"],
+    "dependencies": {
+        "geode.node-ids": ">=v1.20.0"
+    },
+    "settings": {
+        "default-theme": {
+            "name": "Default Theme",
+            "description": "The theme selected by default when opening the Auto Decorator popup.",
+            "type": "string",
+            "default": "Neon Cyber",
+            "one-of": ["Neon Cyber", "Nature Forest", "Hell Inferno", "Ice Crystal", "Retro Pixel", "Modern Minimal"]
+        },
+        "target-group-id": {
+            "name": "Auto-Deco Group ID",
+            "description": "Optional Group ID assigned to all generated decoration objects (0 = none).",
+            "type": "int",
+            "default": 0,
+            "min": 0,
+            "max": 9999
+        },
+        "select-generated": {
+            "name": "Select Generated Objects",
+            "description": "Automatically select newly generated decoration objects after decorating.",
+            "type": "bool",
+            "default": true
+        }
+    }
 }
