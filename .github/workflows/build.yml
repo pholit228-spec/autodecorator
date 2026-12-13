@@ -30,6 +30,8 @@ jobs:
         run: |
           base64 -d autodecorator-source.tar.gz.b64 | tar -xz --strip-components=1
           rm autodecorator-source.tar.gz.b64
+          jq '.geode = "v5.11.2"' mod.json > mod.json.tmp
+          mv mod.json.tmp mod.json
           test -f CMakeLists.txt
           test -f mod.json
           test -d src
@@ -38,7 +40,7 @@ jobs:
         id: build
         uses: geode-sdk/build-geode-mod@main
         with:
-          sdk: latest
+          sdk: given
           target: ${{ matrix.target }}
           build-config: Release
 
